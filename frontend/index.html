@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FixIt Pakistan</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"></head><body>
+<header class="sticky-top" id="hd"><div class="util d-none d-md-block"><div class="container d-flex justify-content-between small py-1"><span><a data-bs-toggle="modal" data-bs-target="#lm" role="button"><i class="bi bi-geo-alt"></i> <span id="cityLbl">Lahore</span></a> &nbsp;·&nbsp; <a href="#contact"><i class="bi bi-headset"></i> Customer support</a></span><span><span class="badge text-bg-warning">Demo mode</span> &nbsp;<button class="btn btn-link btn-sm p-0" onclick="setLang()" id="langBtn">English / اردو</button></span></div></div>
+<nav class="navbar navbar-expand-lg fxnav py-2"><div class="container"><a class="navbar-brand brand text-white fw-bold d-flex align-items-center gap-2" href="#home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#168A36"/><path d="M8 20 20 9l12 11v12H8z" fill="#fff"/><path d="M24 14a5 5 0 0 0-6 7l-5 5 2 2 5-5a5 5 0 0 0 7-6l-3 3-2-1-1-2z" fill="#102B5C"/></svg>FixIt Pakistan</a>
+<button class="navbar-toggler border-light" data-bs-toggle="collapse" data-bs-target="#nvc" aria-label="Menu"><i class="bi bi-list text-white fs-3"></i></button>
+<div class="collapse navbar-collapse" id="nvc"><ul class="navbar-nav mx-auto"><li class="nav-item"><a class="nav-link" data-r="home" data-i18n="Home" href="#home">Home</a></li><li class="nav-item"><a class="nav-link" data-r="services" data-i18n="Services" href="#services">Services</a></li><li class="nav-item"><a class="nav-link" data-r="find" data-i18n="Find Professionals" href="#find">Find Professionals</a></li><li class="nav-item"><a class="nav-link" data-r="how" data-i18n="How It Works" href="#how">How It Works</a></li><li class="nav-item"><a class="nav-link" data-r="about" data-i18n="About Us" href="#about">About Us</a></li></ul><span id="acct" class="d-flex gap-2 align-items-center flex-wrap"></span></div></div></nav></header>
+
+<!-- HOME -->
+<section id="v-home" class="view on">
+<div class="hero"><div class="container"><div class="row align-items-center g-4"><div class="col-lg-7 herotxt"><p class="small fw-semibold mb-2" style="color:#7fd493;letter-spacing:.14em">PAKISTAN'S HOME SERVICES MARKETPLACE</p><p class="mb-2 fst-italic">Your Home. Your Services. One Trusted Place.</p>
+<h1 class="fw-bold">Every Home Problem Deserves the Right Expert.</h1><p class="my-3">Find trusted local professionals, compare services, and book home maintenance without the hassle.</p>
+<div class="d-flex gap-2 flex-wrap"><a class="btn btn-fx btn-lg" href="#find">Find a Professional</a><a class="btn btn-outline-light btn-lg" href="#services">Explore Services</a></div>
+<ul class="list-unstyled d-flex flex-wrap gap-4 mt-4 small"><li><i class="bi bi-grid text-success"></i> Home service categories</li><li><i class="bi bi-calendar-check text-success"></i> Convenient online booking</li><li><i class="bi bi-star text-success"></i> Customer reviews</li></ul></div>
+<div class="col-lg-5 d-none d-lg-block"><div class="rcard d-none" id="hcard"><div class="d-flex gap-3 align-items-center"><img id="hav" class="rounded-circle" width="56" height="56" alt=""><div><b id="hname"></b><br><small class="text-secondary" id="hsub"></small></div></div><div class="my-2"><i class="bi bi-star-fill text-warning"></i> <span id="hrate"></span> <small class="text-secondary" id="hcount"></small></div><span class="badge-s Paid"><i class="bi bi-circle-fill" style="font-size:.5rem"></i> <span id="htag"></span></span> <span class="badge-s Confirmed">Demo approved</span></div></div></div></div></div>
+<div class="container"><form class="float row g-3 align-items-end" onsubmit="hsearch(event)" novalidate><div class="col-md-3"><label class="small fw-semibold" for="hcat"><i class="bi bi-grid text-success"></i> Service</label><select id="hcat" class="form-select"></select></div><div class="col-md-3"><label class="small fw-semibold" for="hc"><i class="bi bi-geo-alt text-success"></i> City</label><select id="hc" class="form-select"></select></div><div class="col-md-3"><label class="small fw-semibold" for="hdate"><i class="bi bi-calendar3 text-success"></i> Preferred date</label><input id="hdate" type="date" class="form-control"></div><div class="col-md-3"><button class="btn btn-fx w-100">Search Professionals</button></div><div id="herr" class="text-danger small col-12" role="alert"></div></form></div>
+<div class="container py-5 text-center"><p class="small text-success fw-semibold"><span class="line"></span>What we offer</p>
+<h2 class="mb-4">Services for every corner of your home</h2><div id="cats" class="row g-3 justify-content-center"></div></div>
+<div class="band py-5"><div class="container"><div class="row align-items-center g-4">
+<div class="col-md-6"><p class="small text-success fw-semibold"><span class="line"></span>How it works</p><h2>Booked in three steps</h2>
+<p class="text-secondary">Pick a service, choose a verified provider by rating and price, and select a date. Track the job and download your receipt when it's done.</p>
+<button class="btn btn-fx" onclick="go('find')">Book now</button></div>
+<div class="col-md-6"><div class="row g-3" id="stats"></div></div></div></div></div>
+<div class="dark py-5"><div class="container text-center"><h2 class="mb-4">Top-rated professionals</h2><div id="top" class="row g-3"></div></div></div>
+<div id="homeX"></div></section>
+<!-- FIND -->
+<section id="v-find" class="view"><div class="container py-5">
+<h2>Find an expert</h2>
+<div class="row g-2 my-3"><div class="col-md-5"><input id="q" class="form-control" placeholder="Search by name or service" oninput="renderP()"></div>
+<div class="col-md-3"><select id="fcat" class="form-select" onchange="renderP()"></select></div>
+<div class="col-md-2"><select id="fcity" class="form-select" onchange="renderP()"></select></div>
+<div class="col-md-2"><select id="fsort" class="form-select" onchange="renderP()"><option value="r">Top rated</option><option value="p">Lowest price</option></select></div></div>
+<div id="plist" class="row g-3"></div></div></section>
+
+<!-- DASH -->
+<section id="v-dash" class="view"><div class="container py-5" id="dashbody"></div></section>
+
+<section id="v-auth" class="view"><div class="row g-0"><div class="col-lg-6 authl d-none d-lg-flex"><h2 id="aHead" class="text-white mb-2">Fix it. Book it. Done.</h2><p class="opacity-75 mb-4">Compare local professionals, book a time that suits you and track every job in one place.</p><img src="assets/images/scene.svg" alt="Illustration of a technician repairing an air conditioner in a home"><div class="mt-3 small opacity-75"><i class="bi bi-shield-check text-success"></i> Demo platform: fictional accounts, simulated payments.</div></div>
+<div class="col-lg-6 d-flex align-items-center justify-content-center p-4"><form id="af" class="authf" onsubmit="auth(event)" novalidate><h2 id="atitle" class="mb-1">Welcome back</h2><p class="text-secondary" id="asub"></p>
+<div class="gstep d-none mb-3 small fw-semibold text-success" id="stp"></div>
+<div class="gname mb-3"><label class="form-label" for="an">Full name or business name</label><input id="an" class="form-control"></div>
+<div class="gemail mb-3"><label class="form-label" for="ae">Email</label><input id="ae" type="email" class="form-control" autocomplete="email"></div>
+<div class="gpw mb-3"><label class="form-label" for="ap">Password</label><div class="input-group"><input id="ap" type="password" class="form-control" oninput="pwS()"><button type="button" class="btn btn-out" onclick="ap.type=ap.type=='password'?'text':'password'">Show</button></div><div class="pbar mt-2 gup"><i id="pbi"></i></div></div>
+<div class="gcust mb-3"><label class="form-label" for="ucity">City</label><select id="ucity" class="form-select"></select></div>
+<div class="gp2 row g-2 mb-3"><div class="col-6"><label class="form-label" for="ac">Service category</label><select id="ac" class="form-select"></select></div><div class="col-6"><label class="form-label" for="pcity">City</label><select id="pcity" class="form-select"></select></div><div class="col-6"><label class="form-label" for="exp">Experience (years)</label><input id="exp" type="number" min="0" max="50" value="3" class="form-control"></div><div class="col-6"><label class="form-label" for="pp">Base estimate (PKR)</label><input id="pp" type="number" min="200" value="1000" class="form-control"></div><div class="col-12"><label class="form-label" for="phood">Neighbourhood</label><select id="phood" class="form-select"></select></div><div class="col-12"><label class="form-label" for="pd">Professional description</label><textarea id="pd" rows="3" class="form-control"></textarea></div></div>
+<div class="gp3 alert alert-light border small" id="rev"></div>
+<div class="gterms mb-3 form-check"><input type="checkbox" id="at" class="form-check-input"><label for="at" class="form-check-label small">I accept the <a href="#terms">Terms</a> and understand this is a demo.</label></div>
+<div id="aerr" class="text-danger small mb-2" role="alert"></div><div id="aok" class="text-success small mb-2" role="status"></div>
+<div class="d-flex gap-2"><button type="button" id="abk" class="btn btn-out">Back</button><button class="btn btn-fx flex-fill" id="asb">Continue</button></div>
+<div class="gdemo mt-3 small">Try a demo account: <button type="button" class="btn btn-sm btn-out" onclick="demo('customer@fixit.demo','Customer@123')">Customer</button> <button type="button" class="btn btn-sm btn-out" onclick="demo('provider@fixit.demo','Provider@123')">Provider</button> <button type="button" class="btn btn-sm btn-out" onclick="demo('admin@fixit.demo','Admin@123')">Admin</button></div>
+<div class="mt-3 small" id="alinks"></div><p class="text-secondary small mt-3">University demo. Do not reuse a real password.</p></form></div></div></section>
+<section id="v-page" class="view"></section>
+<footer id="ft" class="mt-5"></footer>
+
+<!-- MODALS -->
+<div class="modal fade" id="lm" tabindex="-1"><div class="modal-dialog modal-sm"><div class="modal-content"><div class="modal-header"><h5>Choose your city</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><select id="lc" class="form-select" aria-label="City"></select></div><div class="modal-footer"><button class="btn btn-fx" onclick="setCity()">Save</button></div></div></div></div>
+<div class="modal fade" id="bm" tabindex="-1"><div class="modal-dialog"><form class="modal-content" onsubmit="book(event)">
+<div class="modal-header"><h5 id="bt">Book</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+<div class="modal-body vstack gap-3"><input type="hidden" id="bid">
+<div><label class="form-label" for="bsv">Service</label><select id="bsv" class="form-select"></select></div><div class="row g-2"><div class="col-7"><label class="form-label" for="bd">Date</label><input id="bd" type="date" class="form-control" required onchange="fillSlots()"></div><div class="col-5"><label class="form-label" for="bs">Time slot</label><select id="bs" class="form-select"></select></div></div>
+<div><label class="form-label" for="ba">Address</label><input id="ba" class="form-control" required></div>
+<div><label class="form-label" for="bp">Describe the problem</label><textarea id="bp" class="form-control" rows="2" required></textarea></div>
+<div><label class="form-label" for="bpm">Payment</label><select id="bpm" class="form-select"><option value="Cash">Cash on service completion</option><option>Easypaisa Demo</option><option>JazzCash Demo</option></select></div>
+<div id="berr" class="text-danger small" role="alert"></div><small class="text-secondary">Demo mode: payments are simulated. No real money is transferred.</small></div>
+<div class="modal-footer"><button class="btn btn-fx">Confirm booking</button></div></form></div></div>
+<div class="modal fade" id="pm" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>Demo payment</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+<div class="modal-body vstack gap-3"><input type="hidden" id="pbid"><div id="psum" class="fw-semibold"></div><div class="alert alert-info mb-0">Demo Mode: payments are simulated. No real money is transferred. Never enter real PINs or accounts.</div>
+<label><input type="checkbox" id="pfail"> Simulate a failed payment (testing control)</label></div>
+<div class="modal-footer"><button id="pgo" class="btn btn-fx" onclick="payGo()">Pay now</button></div></div></div></div>
+<div class="modal fade" id="rm" tabindex="-1"><div class="modal-dialog"><form class="modal-content" onsubmit="revSave(event)"><div class="modal-header"><h5>Leave a review</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+<div class="modal-body vstack gap-3"><input type="hidden" id="rbid"><div><label class="form-label" for="rs">Overall rating</label><select id="rs" class="form-select"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Fair</option><option value="2">2 - Poor</option><option value="1">1 - Bad</option></select></div>
+<div class="row g-2"><div class="col-6"><label class="form-label" for="rsw">Workmanship</label><select id="rsw" class="form-select"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="col-6"><label class="form-label" for="rsp">Punctuality</label><select id="rsp" class="form-select"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="col-6"><label class="form-label" for="rsc">Communication</label><select id="rsc" class="form-select"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="col-6"><label class="form-label" for="rsv">Value</label><select id="rsv" class="form-select"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div><div><label class="form-label" for="rt">Feedback</label><textarea id="rt" class="form-control" rows="3"></textarea></div></div><div class="modal-footer"><button class="btn btn-fx">Submit review</button></div></form></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="tt" class="toast text-bg-success"><div class="toast-body" id="tm"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/api.js"></script><script src="js/app.js"></script><script src="js/dashboard.js"></script><script src="js/advanced.js"></script></body></html>
