@@ -11,6 +11,8 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 app.disable('x-powered-by');
+// Vercel sits in front of the app: trust it for the visitor's IP (rate limits) and https.
+if (process.env.VERCEL) app.set('trust proxy', 1);
 
 app.use(
   helmet({

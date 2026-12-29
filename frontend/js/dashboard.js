@@ -2,7 +2,7 @@
 const MENU = {
   customer: [["overview", "Overview", "speedometer2"], ["bookings", "My Bookings", "calendar-check"], ["saved", "Saved Professionals", "heart"], ["payments", "Payments", "credit-card"], ["reviews", "Reviews", "star"], ["notes", "Notifications", "bell"], ["complaints", "Complaints", "flag"], ["profile", "My Profile", "person"]],
   provider: [["overview", "Overview", "speedometer2"], ["requests", "Booking Requests", "inbox"], ["calendar", "Calendar", "calendar3"], ["services", "My Services", "tools"], ["availability", "Availability", "clock"], ["earnings", "Earnings & Payouts", "cash-coin"], ["reviews", "Reviews", "star"], ["notes", "Notifications", "bell"], ["profile", "Profile", "person"]],
-  admin: [["overview", "Overview", "speedometer2"], ["users", "Users", "people"], ["providers", "Provider Verification", "patch-check"], ["cats", "Categories", "grid"], ["bookings", "Bookings", "calendar-check"], ["payments", "Payments & Refunds", "credit-card"], ["payouts", "Payout Requests", "cash-coin"], ["complaints", "Complaints", "flag"], ["reviews", "Review Moderation", "star-half"], ["reports", "Reports", "bar-chart"], ["messages", "Contact Messages", "envelope"], ["notes", "Notifications", "bell"]]
+  admin: [["overview", "Overview", "speedometer2"], ["users", "Users", "people"], ["providers", "Provider Verification", "patch-check"], ["cats", "Categories", "grid"], ["bookings", "Bookings", "calendar-check"], ["payments", "Payments & Refunds", "credit-card"], ["payouts", "Payout Requests", "cash-coin"], ["complaints", "Complaints", "flag"], ["reviews", "Review Moderation", "star-half"], ["reports", "Reports", "bar-chart"], ["messages", "Contact Messages", "envelope"], ["notes", "Notifications", "bell"], ["profile", "My Profile", "person"]]
 };
 let DS = "overview", BT = "All", PT = "Pending", CF = "All", MF = "All";
 let UF = "", PF = "", BQ = "", RF = { from: "", to: "", status: "" };
@@ -160,7 +160,8 @@ const SEC = {
       return `<h3>Reports</h3><div class="row g-2 mb-3"><div class="col-md-3"><input type="date" class="form-control" value="${RF.from}" onchange="RF.from=this.value;renderD()" aria-label="From"></div><div class="col-md-3"><input type="date" class="form-control" value="${RF.to}" onchange="RF.to=this.value;renderD()" aria-label="To"></div><div class="col-md-3"><select class="form-select" onchange="RF.status=this.value;renderD()" aria-label="Status"><option value="">All statuses</option>${opts(STATUSES, RF.status)}</select></div><div class="col-md-3">${btn("Export CSV", "csv(RF)")}${btn("Print", "print()")}</div></div>` + sc([["Bookings", r.total], ["Completed", r.completed], ["Value", rs(r.value)]]) + (r.total > r.items.length ? empty(`Showing the latest ${r.items.length}. Export CSV for all.`) : "") + bkReport(r.items);
     },
     messages: async () => `<h3>Contact messages</h3>` + tbl(["Ref", "Name", "Email", "Message", "Received"], (await API.all("/admin/contact-messages")).map(m => [m.reference, esc(m.name), esc(m.email), esc(m.message), when(m.createdAt)])),
-    notes: NOTES
+    notes: NOTES,
+    profile: async () => profForm(null)
   }
 };
 
